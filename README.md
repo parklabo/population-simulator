@@ -38,19 +38,61 @@ The demographic crisis affects:
 
 ## 🚀 Features
 
-- **Real-time Simulation**: Watch population changes based on different birth rate scenarios
-- **Country Comparison**: Compare demographic trends across nations
-- **Future Projections**: See population pyramids for 2030, 2050, and beyond
-- **Impact Visualization**: Understand economic and social implications
-- **Shareable Reports**: Generate and share demographic impact reports
+### Interactive 3D Globe Visualization
+- **Real-time 3D Earth**: Interactive globe powered by react-globe.gl with WebGL rendering
+- **Country Flags Display**: Visual country markers with flags on the globe for easy identification
+- **Color-Coded Crisis Levels**: Countries color-coded by birth rate severity (Extreme, Severe, Critical, Stable)
+- **Touch & Mouse Controls**: Rotate, zoom, and explore the globe with intuitive controls
+- **Hover Tooltips**: Instant country information on hover (population, birth rate)
+
+### Population Simulation Engine
+- **100-Year Projections**: Sophisticated demographic simulation spanning a century
+- **Real-time Population Dynamics**: Track births, deaths, aging, and migration patterns
+- **Population Pyramids**: Visualize age distribution across 17 age groups
+- **Key Metrics Tracking**:
+  - Dependency ratio (working-age vs dependents)
+  - Median age progression
+  - Natural growth rate
+  - Birth/death rate evolution
+- **Milestone Detection**: Automatic detection of population halving and peak years
+
+### Country Rankings & Analytics
+- **Global Rankings**: Real-time sortable list of all countries by birth rate
+- **Crisis Indicators**:
+  - 🔴 EXTREME: Birth rate < 1.0
+  - 🟠 SEVERE: Birth rate 1.0-1.5
+  - 🟡 CRITICAL: Birth rate 1.5-2.1
+  - 🟢 STABLE: Birth rate > 2.1
+- **Detailed Country Profiles**: Population, life expectancy, and demographic trends
+
+### Future Colony Simulations
+- **Mars Colony Planning**: Explore colonization scenarios and population sustainability on Mars
+- **Moon Defense Game**: StarCraft-style RTS game for lunar base defense (desktop only)
+- **Celestial Bodies**: Interactive moon and mars elements in 3D space
+
+### Mobile-First Design
+- **Fully Responsive**: Optimized for all screen sizes from mobile to 4K displays
+- **Performance Mode**: Automatic optimization for mobile devices
+- **Touch Gestures**: Swipe, pinch-to-zoom, and tap controls
+- **Mobile Navigation**: Bottom navigation bar for easy access on smartphones
+- **Progressive Enhancement**: Core functionality works on all devices
+
+### Visual Effects
+- **Animated Starfield**: Dynamic background with moving stars
+- **Atmospheric Effects**: Earth atmosphere with realistic glow
+- **Smooth Transitions**: Framer Motion animations throughout the UI
+- **Gradient Overlays**: Modern glassmorphism design
 
 ## 🛠️ Technology Stack
 
-- **Next.js 15**: React framework for production
-- **TypeScript**: Type-safe development
-- **Tailwind CSS**: Responsive design
-- **D3.js/Recharts**: Data visualization (planned)
-- **Vercel**: Deployment platform
+- **Next.js 15**: React framework with App Router
+- **React 19**: Latest React with concurrent features
+- **TypeScript**: Full type safety across the application
+- **Tailwind CSS**: Utility-first responsive design
+- **react-globe.gl**: WebGL-powered 3D globe visualization
+- **Recharts**: Responsive charting library for data visualization
+- **Framer Motion**: Smooth animations and transitions
+- **react-countup**: Animated number counters
 
 ## 🎯 Mission
 
@@ -58,29 +100,139 @@ To create a powerful, accessible tool that helps people understand the demograph
 
 ## 📈 Getting Started
 
+### Prerequisites
+- Node.js 18.x or later
+- npm or yarn package manager
+
+### Installation
+
 ```bash
+# Clone the repository
+git clone https://github.com/parklabo/population-simulator.git
+cd population-simulator
+
 # Install dependencies
 npm install
 
 # Run development server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the simulator.
+Open [http://localhost:3000](http://localhost:3000) to see the simulator in action.
+
+### Available Scripts
+
+```bash
+# Development
+npm run dev          # Start development server with hot reload
+
+# Production
+npm run build        # Build for production
+npm run start        # Start production server
+
+# Code Quality
+npm run lint         # Run ESLint
+npm run lint:fix     # Fix ESLint errors automatically
+npm run type-check   # Run TypeScript type checking
+
+# Analysis
+npm run analyze      # Analyze bundle size
+```
+
+### Project Structure
+
+```
+population-simulator/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Main application page
+│   ├── layout.tsx         # Root layout with metadata
+│   └── not-found.tsx      # 404 page
+├── components/            # React components
+│   ├── SimulatorModal.tsx # Population simulation modal
+│   ├── MarsColonyModal.tsx # Mars colonization simulator
+│   ├── MarsRTSGame.tsx    # Moon defense game
+│   ├── GlobeFlagMode.tsx  # Flag rendering logic
+│   ├── MobileNav.tsx      # Mobile navigation
+│   ├── MobileCountrySelector.tsx
+│   ├── StarField.tsx      # Animated background
+│   ├── CelestialBodies.tsx # Moon & Mars elements
+│   └── Footer.tsx         # App footer
+├── lib/                   # Core logic and data
+│   ├── population-simulator.ts # Simulation engine
+│   └── world-data.ts      # Country demographic data
+├── docs/                  # Documentation
+│   └── MOBILE_DESIGN.md   # Mobile optimization specs
+└── public/               # Static assets
+```
+
+### How to Use
+
+1. **Explore the Globe**: Rotate and zoom the 3D Earth to explore different countries
+2. **View Country Rankings**: Check the left sidebar (desktop) to see countries ranked by birth rate
+3. **Select a Country**: Click on a country flag or name to view detailed information
+4. **Run Simulation**: Click "Run Simulation" to see 100-year population projections
+5. **Mobile Navigation**: Use bottom navigation on mobile to switch between Earth, Moon, and Mars views
+6. **Mars Colony**: Click the Mars icon to explore Mars colonization scenarios
+7. **Moon Defense**: Click the Moon icon on desktop to play the lunar defense game
 
 ## 🤝 Contributing
 
-This is an open-source project aimed at raising awareness about the global demographic crisis. Contributions are welcome from developers, demographers, designers, and anyone passionate about this issue.
+This is an open-source project aimed at raising awareness about the global demographic crisis. We welcome contributions from:
+
+- **Developers**: Code improvements, bug fixes, new features
+- **Demographers**: Data accuracy, simulation model improvements
+- **Designers**: UI/UX enhancements, accessibility improvements
+- **Translators**: Internationalization and localization
+- **Data Scientists**: Advanced analytics and visualization
+
+### How to Contribute
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+Please ensure:
+- Code follows TypeScript and ESLint standards
+- All type checks pass (`npm run type-check`)
+- Mobile responsiveness is maintained
+- Documentation is updated as needed
+
+## 📊 Data Sources
+
+- **Population Data**: United Nations Population Division (2024)
+- **Birth Rates**: World Bank Development Indicators
+- **Life Expectancy**: WHO Global Health Observatory
+- **Demographic Projections**: Based on current trends and standard demographic models
+
+*Note: Data is for educational and awareness purposes. Actual demographic futures depend on many complex factors.*
+
+## 🌐 Browser Support
+
+- **Chrome/Edge**: ✅ Full support (recommended)
+- **Firefox**: ✅ Full support
+- **Safari**: ✅ Full support (iOS 12+)
+- **Samsung Internet**: ✅ Mobile optimized
+
+WebGL support required for 3D globe visualization.
 
 ## 📝 License
 
-MIT License - Free to use and share to spread awareness
+MIT License - Free to use and share to spread awareness.
+
+See [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with urgency and hope for our collective future
+- Inspired by the demographic challenges facing South Korea, Japan, and nations worldwide
+- Thanks to all contributors working to raise awareness about this global issue
 
 ---
 
 **Remember**: Every conversation about this crisis matters. Share this tool, discuss the issue, and be part of the solution.
 
-*Built with urgency and hope for our collective future*
+**Live Demo**: [Visit the Population Simulator](https://population-simulator.vercel.app)
+
+*Made with 💙 by concerned global citizens*
