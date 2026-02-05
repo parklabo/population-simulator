@@ -1,4 +1,10 @@
 {
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
   "name": "population-simulator",
   "version": "1.0.0",
   "description": "Visualize demographic futures with real-time birth rate simulations",
