@@ -78,7 +78,7 @@ export default function Home() {
   
   // Auto-rotate globe - disable on mobile for performance
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     const globe = globeEl.current as any;
     if (globe) {
       // Slower rotation on mobile
@@ -118,12 +118,12 @@ export default function Home() {
     }));
   }, [performanceMode]);
   
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const handleCountryClick = (point: any) => {
     if (point?.country) {
       setSelectedCountry(point.country);
       // Focus on country - slower animation on mobile
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       const globe = globeEl.current as any;
       if (globe) {
         globe.pointOfView({
@@ -158,14 +158,14 @@ export default function Home() {
       {/* Globe */}
       <div className="absolute inset-0 flex items-center justify-center pb-16 md:pb-0">
         <Globe
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           ref={globeEl as any}
           globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
           bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
           backgroundColor="rgba(0,0,0,0)"
           
           // Countries layer
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           hexPolygonsData={(countries.features || []) as any}
           hexPolygonResolution={3}
           hexPolygonMargin={0.3}
@@ -176,7 +176,7 @@ export default function Home() {
           pointAltitude={0.01}
           pointColor="color"
           pointRadius="size"
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           pointLabel={(d: any) => `
             <div class="bg-black/80 backdrop-blur-sm p-2 rounded-lg border border-white/20">
               <div class="text-white font-bold">${d.country.flag} ${d.country.name}</div>
@@ -187,11 +187,11 @@ export default function Home() {
             </div>
           `}
           onPointClick={handleCountryClick}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           onPointHover={(point: any) => setHoveredCountry(point?.country || null)}
           
           // HTML Elements for flags - show on all devices with optimization
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           htmlElementsData={performanceMode 
             ? countryPoints.filter((point) => {
                 // On mobile, show flags for critical countries and major countries
@@ -201,7 +201,7 @@ export default function Home() {
               })
             : countryPoints
           }
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           htmlElement={(d: any) => {
             const el = document.createElement('div');
             // Use smaller flags on mobile for better performance
@@ -306,7 +306,7 @@ export default function Home() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.02 }}
                     onClick={() => {
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                       
                       const globe = globeEl.current as any;
                       if (globe) {
                         setSelectedCountry(country);
@@ -609,7 +609,7 @@ export default function Home() {
         onSelectCountry={(country) => {
           setSelectedCountry(country);
           // Focus on the selected country on the globe
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           
           const globe = globeEl.current as any;
           if (globe) {
             globe.pointOfView({

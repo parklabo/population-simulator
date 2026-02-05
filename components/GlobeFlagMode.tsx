@@ -12,14 +12,21 @@ interface GlobeFlagModeProps {
 export default function GlobeFlagMode({ isEnabled, onToggle, selectedCountry }: GlobeFlagModeProps) {
   const [displayMode, setDisplayMode] = useState<'flags' | 'dots' | 'both'>('dots');
   const [flagSize, setFlagSize] = useState<'small' | 'medium' | 'large'>('medium');
-  const [showCriticalOnly, setShowCriticalOnly] = useState(false);
-
-  useEffect(() => {
+  const [showCriticalOnly, setShowCriticalOnly] = useState(() => {
     // Performance optimization: limit flags for mobile
-    if (window.innerWidth < 768 && displayMode === 'flags') {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      return true;
+    }
+    return false;
+  });
+
+  // Update showCriticalOnly when switching to flags mode on mobile
+  const handleDisplayModeChange = (mode: 'flags' | 'dots' | 'both') => {
+    setDisplayMode(mode);
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && mode === 'flags') {
       setShowCriticalOnly(true);
     }
-  }, [displayMode]);
+  };
 
   return (
     <div className="absolute top-4 right-4 z-20">
@@ -43,7 +50,7 @@ export default function GlobeFlagMode({ isEnabled, onToggle, selectedCountry }: 
             <div className="text-xs text-gray-400">Display Mode:</div>
             <div className="flex gap-1">
               <button
-                onClick={() => setDisplayMode('flags')}
+                onClick={() => handleDisplayModeChange('flags')}
                 className={`px-2 py-1 text-xs rounded ${
                   displayMode === 'flags' 
                     ? 'bg-cyan-500/30 text-cyan-300' 
@@ -53,7 +60,7 @@ export default function GlobeFlagMode({ isEnabled, onToggle, selectedCountry }: 
                 Flags Only
               </button>
               <button
-                onClick={() => setDisplayMode('both')}
+                onClick={() => handleDisplayModeChange('both')}
                 className={`px-2 py-1 text-xs rounded ${
                   displayMode === 'both' 
                     ? 'bg-cyan-500/30 text-cyan-300' 
@@ -63,7 +70,7 @@ export default function GlobeFlagMode({ isEnabled, onToggle, selectedCountry }: 
                 Both
               </button>
               <button
-                onClick={() => setDisplayMode('dots')}
+                onClick={() => handleDisplayModeChange('dots')}
                 className={`px-2 py-1 text-xs rounded ${
                   displayMode === 'dots' 
                     ? 'bg-cyan-500/30 text-cyan-300' 
