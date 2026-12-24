@@ -8,7 +8,7 @@ const id = 'G-SZYY60JHS1';
 const frameId = 'public-map-analytics';
 
 function read() {
-  try { return localStorage.getItem(key); } catch { return null; }
+  try { return (localStorage.getItem(key) ?? (typeof window !== 'undefined' && Reflect.get(window, 'plAnalyticsDefault') === true ? 'yes' : null)); } catch { return null; }
 }
 
 type SimulationEvent = 'tool_start' | 'tool_result';
@@ -79,6 +79,13 @@ function sync() {
 }
 
 export default function AnalyticsChoice() {
+  useEffect(() => {
+    if (document.getElementById('park-analytics-ui')) return;
+    const script = document.createElement('script');
+    script.id = 'park-analytics-ui';
+    script.src = '/park-analytics-20261224.js';
+    document.head.append(script);
+  }, []);
   const [choice, setChoice] = useState<string | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
@@ -86,9 +93,11 @@ export default function AnalyticsChoice() {
     refresh();
     window.addEventListener('storage', refresh);
     window.addEventListener('pageshow', refresh);
+    window.addEventListener('pl-analytics-region', refresh);
     return () => {
       window.removeEventListener('storage', refresh);
       window.removeEventListener('pageshow', refresh);
+    window.removeEventListener('pl-analytics-region', refresh);
       emit = undefined;
       document.getElementById(frameId)?.remove();
     };
@@ -105,7 +114,7 @@ export default function AnalyticsChoice() {
     }
   }
   return (
-    <details className="inline-block text-xs sm:text-sm text-cyan-200">
+    <details data-pl-settings="" className="inline-block text-xs sm:text-sm text-cyan-200">
       <summary className="cursor-pointer underline underline-offset-2">Analytics</summary>
       <div className="absolute left-3 sm:left-4 md:left-8 mt-2 w-64 rounded-xl bg-slate-950 p-4 text-white shadow-xl border border-white/20">
         <p>Allow Google Analytics cookies to count visits, simulation starts and final results viewed? Your simulation inputs stay on this device. You can change this choice anytime.</p>
