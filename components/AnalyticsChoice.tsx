@@ -83,7 +83,7 @@ export default function AnalyticsChoice() {
     if (document.getElementById('park-analytics-ui')) return;
     const script = document.createElement('script');
     script.id = 'park-analytics-ui';
-    script.src = '/park-analytics-20261224.js?v=2';
+    script.src = '/park-analytics-20261224.js?v=3';
     document.head.append(script);
   }, []);
   const [choice, setChoice] = useState<string | null>(null);

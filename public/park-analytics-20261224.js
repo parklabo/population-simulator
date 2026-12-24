@@ -22,14 +22,14 @@
   window.plAnalyticsUI = true;
   const [key,yes,no] = sites[domain];
   const texts = {
-    ko: ['방문 분석 설정','방문 분석을 허용할까요?','Google Analytics가 쿠키를 사용해 페이지 조회, 유입 경로와 주요 버튼 클릭을 집계합니다. 거절해도 모든 기능을 이용할 수 있습니다.','자세히 보기','거절','허용','닫기','분석 켜짐','분석 꺼짐','이 브라우저에서 언제든 변경할 수 있습니다.','설정을 저장할 수 없습니다.','Google에 공개 페이지 주소와 이용 기록을 보내 사이트를 개선합니다. 현재 지역에서는 기본으로 분석하며 아래에서 끌 수 있습니다.','Google의 데이터 처리 안내','이 사이트는 방문 통계에 Google Analytics 쿠키를 사용합니다.'],
-    ja: ['アクセス解析の設定','アクセス解析を許可しますか？','Google Analytics の Cookie を使い、ページの閲覧、流入元、主なボタンのクリックを集計します。拒否してもすべての機能を使えます。','詳しく見る','許可しない','許可する','閉じる','解析オン','解析オフ','このブラウザでいつでも変更できます。','設定を保存できませんでした。','サイト改善のため、公開ページの URL と利用状況を Google に送信します。この地域では初期設定で解析が有効です。下のボタンで無効にできます。','Google のデータ利用について','訪問の集計に Google Analytics の Cookie を使用します。'],
-    en: ['Analytics settings','Allow visit analytics?','Google Analytics uses cookies to count page views, traffic sources and key clicks. All features work if you decline.','Learn more','Decline','Allow','Close','Analytics on','Analytics off','You can change this choice anytime in this browser.','Could not save your choice.','We send public page URLs and activity to Google to improve this site. Analytics is on by default in this region. You can turn it off below.','How Google uses data','We use Google Analytics cookies for visit statistics.']
+    ko: ['방문 분석 설정','방문 분석을 허용할까요?','Google Analytics가 쿠키를 사용해 페이지 조회, 유입 경로와 주요 버튼 클릭을 집계합니다. 거절해도 모든 기능을 이용할 수 있습니다.','자세히 보기','거절','허용','닫기','분석 켜짐','분석 꺼짐','이 브라우저에서 언제든 변경할 수 있습니다.','설정을 저장할 수 없습니다.','Google Analytics 쿠키로 자주 찾는 페이지와 주요 버튼 클릭을 파악합니다. 현재 지역에서는 기본으로 켜져 있으며 아래에서 끌 수 있습니다.','Google의 데이터 처리 안내','이 사이트는 방문 통계에 Google Analytics 쿠키를 사용합니다.'],
+    ja: ['アクセス解析の設定','アクセス解析を許可しますか？','Google Analytics の Cookie を使い、ページの閲覧、流入元、主なボタンのクリックを集計します。拒否してもすべての機能を使えます。','詳しく見る','許可しない','許可する','閉じる','解析オン','解析オフ','このブラウザでいつでも変更できます。','設定を保存できませんでした。','Google Analytics の Cookie を使い、よく見られるページや主なボタンのクリックを集計します。この地域では初期設定で解析が有効です。下のボタンで無効にできます。','Google のデータ利用について','訪問の集計に Google Analytics の Cookie を使用します。'],
+    en: ['Analytics settings','Allow visit analytics?','Google Analytics uses cookies to count page views, traffic sources and key clicks. All features work if you decline.','Learn more','Decline','Allow','Close','Analytics on','Analytics off','You can change this choice anytime in this browser.','Could not save your choice.','Google Analytics uses cookies to count page views and key clicks. Analytics is on by default in this region. You can turn it off below.','How Google uses data','We use Google Analytics cookies for visit statistics.']
   };
   const benefit={
-    ko:'허용해 주시면 자주 찾는 페이지를 파악하고 사이트를 더 쓰기 쉽게 개선하는 데 큰 도움이 됩니다.',
-    ja:'許可していただくと、よく見られるページがわかり、より使いやすいサイトづくりに役立ちます。',
-    en:'Your permission helps us see which pages people use most and make the site easier to navigate.'
+    ko:'방문 분석을 허용해 주시면 사이트 개선에 큰 도움이 됩니다.',
+    ja:'アクセス解析を許可していただくと、サイトの改善に大変役立ちます。',
+    en:'Allowing analytics helps us improve the site and make it easier to use.'
   };
   const styles = `
     :host{all:initial;display:block;position:relative;isolation:auto;color-scheme:light}
@@ -156,11 +156,13 @@
     q('.opener span').textContent=t[0]+(isOn()?' · '+t[7]:raw===no?' · '+t[8]:'');
     q('.opener').setAttribute('aria-expanded',String(open));
     q('h2').textContent=isOn()?t[7]:raw===no&&!reminded?t[8]:t[1];
-    const explain=reminded || (raw!==yes && raw!==no && !auto);
-    q('.benefit').hidden=!explain;
-    q('.benefit').textContent=explain?benefit[lang]:'';
+    q('.benefit').textContent=benefit[lang];
     q('.info').textContent=auto?t[11]:t[2];
-    q('.more').textContent=t[9];
+    q('.more').textContent=({
+      ko:'Google에 공개 페이지 주소와 이용 기록을 보냅니다. ',
+      ja:'公開ページの URL と利用状況を Google に送信します。',
+      en:'We send public page URLs and activity to Google. '
+    })[lang]+t[9];
     q('.yes').setAttribute('aria-pressed',String(isOn()));
     q('.no').setAttribute('aria-pressed',String(raw===no));
     const panel=q('.panel');
