@@ -233,7 +233,9 @@ export default function Home() {
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                 Global Population Map
               </h1>
-              <p className="text-gray-400 mt-2 text-xs sm:text-sm md:text-base">Select a country to explore demographic futures • 100-Year Projection</p>
+              <p className="text-gray-400 mt-2 text-xs sm:text-sm md:text-base">Select a country to explore demographic futures • 100-Year Projection{' · '}
+                <a className="text-cyan-200 underline underline-offset-2 hover:text-white" href="mailto:contact@park-labs.com?subject=%5BPopulation%20Simulator%5D%20Support%20request">Contact support</a>
+              </p>
             </div>
             
           </div>
