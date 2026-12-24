@@ -69,6 +69,29 @@
       return raw;
     }catch{return 'blocked'}
   }
+  // A reminder never clears a refusal. Legacy choices start a full six months here.
+  const nextKey=key+':review-after', dismissKey=key+':dismissed';
+  function postpone(){
+    const d=new Date();
+    const day=d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth()+6);
+    const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+    d.setUTCDate(Math.min(last,day));
+    try{localStorage.setItem(nextKey,String(d.getTime()))}catch{}
+  }
+  function due(){
+    try{
+      const when=Number(localStorage.getItem(nextKey));
+      if(Number.isSafeInteger(when)&&when>0)return Date.now()>=when;
+      postpone();
+    }catch{}
+    return false;
+  }
+  function dismissed(){
+    try{return !demo && sessionStorage.getItem(dismissKey)==='1'}catch{return false}
+  }
+  let reminded=false;
   const isOn=()=>stored()===yes || (stored()===null && mode==='default');
   function setMode(next){
     mode=next;
@@ -91,6 +114,9 @@
   }
   const q=selector=>root.querySelector(selector);
   function close(){
+    if(!demo && mode==='ask' && stored()===null){
+      try{sessionStorage.setItem(dismissKey,'1')}catch{}
+    }
     open=false; hiddenByUser=true;
     q('.panel').hidePopover?.();
     q('.panel').hidden=true;
@@ -106,17 +132,31 @@
       buttons[index].click();
     }
     if(stored()!==value){q('.response').textContent=texts[lang][10];return}
+    if(!demo){
+      if(value===no)postpone();
+      else try{localStorage.removeItem(nextKey)}catch{}
+      try{sessionStorage.removeItem(dismissKey)}catch{}
+    }
+    reminded=false;
     close(); render();
   }
   function render(){
     if(!box?.isConnected)return;
     const raw=stored(),t=texts[lang],auto=mode==='default'&&raw===null;
-    if(!hiddenByUser && mode==='ask' && raw!==yes && raw!==no)open=true;
+    if(!hiddenByUser && !open && mode==='ask' && raw!==yes && !dismissed()){
+      if(raw!==no)open=true;
+      else if(!demo && due()){
+        reminded=true;
+        open=true;
+        postpone();
+      }
+    }
+    if(raw===yes)reminded=false;
     q('.notice').textContent=auto?t[13]:'';
     q('.opener span').textContent=t[0]+(isOn()?' · '+t[7]:raw===no?' · '+t[8]:'');
     q('.opener').setAttribute('aria-expanded',String(open));
-    q('h2').textContent=isOn()?t[7]:raw===no?t[8]:t[1];
-    const explain=raw!==yes && raw!==no && !auto;
+    q('h2').textContent=isOn()?t[7]:raw===no&&!reminded?t[8]:t[1];
+    const explain=reminded || (raw!==yes && raw!==no && !auto);
     q('.benefit').hidden=!explain;
     q('.benefit').textContent=explain?benefit[lang]:'';
     q('.info').textContent=auto?t[11]:t[2];
@@ -169,5 +209,10 @@
     if(!demo)window.addEventListener('pageshow',e=>{if(e.persisted&&stored()===null){if(mode==='default')location.reload();else locate()}});
     locate();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  // Deferred scripts can run after the body exists while a loader still reports 'loading'.
+  if(document.body)init();
+  else {
+    const ready=new MutationObserver(()=>{if(document.body){ready.disconnect();init()}});
+    ready.observe(document.documentElement,{childList:true});
+  }
 })();
