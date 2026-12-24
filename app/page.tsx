@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import AnalyticsChoice from '@/components/AnalyticsChoice';
 import { motion, AnimatePresence } from 'framer-motion';
 import { worldCountries, getCountryColor, getCrisisLevel, CountryData } from '@/lib/world-data';
 import SimulatorModal from '@/components/SimulatorModal';
@@ -226,16 +227,17 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/80 to-transparent p-3 sm:p-4 md:p-8 pointer-events-auto z-10"
+          className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/80 to-transparent p-3 sm:p-4 md:p-8 pointer-events-auto z-30"
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                 Global Population Map
               </h1>
-              <p className="text-gray-400 mt-2 text-xs sm:text-sm md:text-base">Select a country to explore demographic futures • 100-Year Projection{' · '}
-                <a className="text-cyan-200 underline underline-offset-2 hover:text-white" href="mailto:contact@park-labs.com?subject=%5BPopulation%20Simulator%5D%20Support%20request">Contact support</a>
-              </p>
+              <div className="text-gray-400 mt-2 text-xs sm:text-sm md:text-base">Select a country to explore demographic futures • 100-Year Projection{' · '}
+                <a className="text-cyan-200 underline underline-offset-2 hover:text-white" href="mailto:contact@park-labs.com?subject=%5BPopulation%20Simulator%5D%20Support%20request">Contact support</a>{' · '}
+                <AnalyticsChoice />
+              </div>
             </div>
             
           </div>
