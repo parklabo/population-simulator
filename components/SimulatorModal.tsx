@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { beginSimulation } from './AnalyticsChoice';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CountryData } from '@/lib/world-data';
 import { PopulationSimulator, SimulationParams } from '@/lib/population-simulator';
@@ -134,8 +135,18 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
     }
   };
   
+  const finishMeasurement = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!isOpen || !hasStarted) finishMeasurement.current = null;
+    if (currentYear === 2125 && projection.data.length > 0) {
+      finishMeasurement.current?.();
+      finishMeasurement.current = null;
+    }
+  }, [currentYear, isOpen, hasStarted, projection.data.length]);
+
   const startTimeLapse = () => {
     if (!isPlaying) {
+      finishMeasurement.current = beginSimulation();
       setCurrentYear(2025);
       setHasStarted(true);
     }

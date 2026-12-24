@@ -11,7 +11,18 @@ function read() {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 
+type SimulationEvent = 'tool_start' | 'tool_result';
+let emit: ((event: SimulationEvent) => void) | undefined;
+
+// Keep completion tied to the same opt-in and frame as the start.
+export function beginSimulation() {
+  const send = emit;
+  send?.('tool_start');
+  return () => { if (send === emit) send?.('tool_result'); };
+}
+
 function stop() {
+  emit = undefined;
   const frame = document.getElementById(frameId) as HTMLIFrameElement | null;
   if (frame?.contentWindow) {
     Reflect.set(frame.contentWindow, 'ga-disable-' + id, true);
@@ -54,6 +65,11 @@ function sync() {
     tag('js', new Date());
     tag('config', id, {...options});
     tag('event', 'page_view', {...page, send_to: id});
+    emit = event => {
+      if (location.origin === origin && location.pathname === '/') {
+        tag('event', event, {...page, send_to: id, service_id: 'population-simulator', event_version: '1'});
+      }
+    };
     const script = win.document.createElement('script');
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     script.referrerPolicy = 'no-referrer';
@@ -73,6 +89,7 @@ export default function AnalyticsChoice() {
     return () => {
       window.removeEventListener('storage', refresh);
       window.removeEventListener('pageshow', refresh);
+      emit = undefined;
       document.getElementById(frameId)?.remove();
     };
   }, []);
@@ -91,7 +108,7 @@ export default function AnalyticsChoice() {
     <details className="inline-block text-xs sm:text-sm text-cyan-200">
       <summary className="cursor-pointer underline underline-offset-2">Analytics</summary>
       <div className="absolute left-3 sm:left-4 md:left-8 mt-2 w-64 rounded-xl bg-slate-950 p-4 text-white shadow-xl border border-white/20">
-        <p>Allow Google Analytics cookies to count visits to this map? Your simulation inputs stay on this device. You can change this choice anytime.</p>
+        <p>Allow Google Analytics cookies to count visits, simulation starts and final results viewed? Your simulation inputs stay on this device. You can change this choice anytime.</p>
         <div className="mt-3 flex gap-2">
           {['yes', 'no'].map(value => (
             <button type="button" key={value} aria-pressed={choice === value}
