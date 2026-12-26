@@ -1,6 +1,12 @@
 # Mobile Optimization Design Specification
 ## Population Simulator - YonYonWare
 
+> **Status (2026-12-26):** early design proposal, kept for reference. It does not describe the current app.
+> Shipped: responsive layout, bottom navigation (`MobileNav`: Earth, Moon and a locked Mars), a country list
+> (`MobileCountrySelector`), reduced globe detail on phones, and a web app manifest. Not built: service worker and
+> offline support, virtual joystick, haptics, the four-tab bar with Stats, and the `/simulate` and `/game` routes.
+> The Moon game is desktop only.
+
 ### 📱 Design Overview
 
 The mobile optimization strategy focuses on creating a responsive, touch-friendly experience that maintains the app's visual appeal while ensuring functionality on smaller screens.

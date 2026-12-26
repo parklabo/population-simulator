@@ -4,17 +4,19 @@
 
 ## 🚨 The Crisis We Face
 
-As someone living in Japan as a Korean, I was shocked to discover that South Korea and Japan rank **#1** and **#8** respectively among countries with the lowest birth rates globally:
+As someone living in Japan as a Korean, I was shocked to discover how low birth rates are in both countries. South Korea has the lowest rate of any country with more than a million people:
 
-- 🇰🇷 **South Korea**: 0.72 births per woman (World's lowest)
-- 🇯🇵 **Japan**: 1.26 births per woman
+- 🇰🇷 **South Korea**: 0.75 births per woman
+- 🇯🇵 **Japan**: 1.15 births per woman
 
 This isn't just an Asian problem. The demographic crisis spans across continents:
-- 🇭🇰 Hong Kong: 0.77
-- 🇸🇬 Singapore: 0.85
-- 🇮🇹 Italy: 1.20
-- 🇪🇸 Spain: 1.16
-- 🇩🇪 Germany: 1.49
+- 🇭🇰 Hong Kong: 0.84
+- 🇸🇬 Singapore: 0.97
+- 🇮🇹 Italy: 1.18
+- 🇪🇸 Spain: 1.10
+- 🇩🇪 Germany: 1.36
+
+*World Bank, 2024 values.*
 
 **The replacement rate needed to maintain population is 2.1 births per woman.**
 
@@ -41,7 +43,7 @@ The demographic crisis affects:
 ### Interactive 3D Globe Visualization
 - **Real-time 3D Earth**: Interactive globe powered by react-globe.gl with WebGL rendering
 - **Country Flags Display**: Visual country markers with flags on the globe for easy identification
-- **Color-Coded Crisis Levels**: Countries color-coded by birth rate severity (Extreme, Severe, Critical, Stable)
+- **Color-Coded Crisis Levels**: Countries color-coded by birth rate severity (Extreme, Severe, Critical, Stable, High Growth)
 - **Touch & Mouse Controls**: Rotate, zoom, and explore the globe with intuitive controls
 - **Hover Tooltips**: Instant country information on hover (population, birth rate)
 
@@ -57,16 +59,17 @@ The demographic crisis affects:
 - **Milestone Detection**: Automatic detection of population halving and peak years
 
 ### Country Rankings & Analytics
-- **Global Rankings**: Real-time sortable list of all countries by birth rate
+- **Global Rankings**: Real-time sortable list of countries by birth rate
 - **Crisis Indicators**:
   - 🔴 EXTREME: Birth rate < 1.0
   - 🟠 SEVERE: Birth rate 1.0-1.5
   - 🟡 CRITICAL: Birth rate 1.5-2.1
-  - 🟢 STABLE: Birth rate > 2.1
+  - 🟢 STABLE: Birth rate 2.1-3.0
+  - 🟩 HIGH GROWTH: Birth rate 3.0 or higher
 - **Detailed Country Profiles**: Population, life expectancy, and demographic trends
 
-### Future Colony Simulations
-- **Mars Colony Planning**: Explore colonization scenarios and population sustainability on Mars
+### Beyond Earth
+- **Mars Colony**: Not released yet. Mars is shown locked, and `MarsColonyModal.tsx` cannot be opened from the app
 - **Moon Defense Game**: StarCraft-style RTS game for lunar base defense (desktop only)
 - **Celestial Bodies**: Interactive moon and mars elements in 3D space
 
@@ -85,7 +88,7 @@ The demographic crisis affects:
 
 ## 🛠️ Technology Stack
 
-- **Next.js 15**: React framework with App Router
+- **Next.js 16**: React framework with App Router, exported as a static site
 - **React 19**: Latest React with concurrent features
 - **TypeScript**: Full type safety across the application
 - **Tailwind CSS**: Utility-first responsive design
@@ -101,8 +104,8 @@ To create a powerful, accessible tool that helps people understand the demograph
 ## 📈 Getting Started
 
 ### Prerequisites
-- Node.js 18.x or later
-- npm or yarn package manager
+- Node.js 20.9 or later
+- pnpm (the repository only has `pnpm-lock.yaml`)
 
 ### Installation
 
@@ -112,10 +115,10 @@ git clone https://github.com/parklabo/population-simulator.git
 cd population-simulator
 
 # Install dependencies
-npm install
+pnpm install
 
 # Run development server
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the simulator in action.
@@ -124,19 +127,15 @@ Open [http://localhost:3000](http://localhost:3000) to see the simulator in acti
 
 ```bash
 # Development
-npm run dev          # Start development server with hot reload
+pnpm dev             # Start development server with hot reload
 
 # Production
-npm run build        # Build for production
-npm run start        # Start production server
+pnpm build           # Export the static site to out/
 
 # Code Quality
-npm run lint         # Run ESLint
-npm run lint:fix     # Fix ESLint errors automatically
-npm run type-check   # Run TypeScript type checking
-
-# Analysis
-npm run analyze      # Analyze bundle size
+pnpm lint            # Run ESLint
+pnpm lint:fix        # Fix ESLint errors automatically
+pnpm type-check      # Run TypeScript type checking
 ```
 
 ### Project Structure
@@ -149,19 +148,21 @@ population-simulator/
 │   └── not-found.tsx      # 404 page
 ├── components/            # React components
 │   ├── SimulatorModal.tsx # Population simulation modal
-│   ├── MarsColonyModal.tsx # Mars colonization simulator
+│   ├── MarsColonyModal.tsx # Mars colonization simulator (not released)
 │   ├── MarsRTSGame.tsx    # Moon defense game
-│   ├── GlobeFlagMode.tsx  # Flag rendering logic
+│   ├── GlobeFlagMode.tsx  # Flag elements for globe markers
 │   ├── MobileNav.tsx      # Mobile navigation
 │   ├── MobileCountrySelector.tsx
 │   ├── StarField.tsx      # Animated background
 │   ├── CelestialBodies.tsx # Moon & Mars elements
+│   ├── AnalyticsChoice.tsx # Visit analytics settings
 │   └── Footer.tsx         # App footer
 ├── lib/                   # Core logic and data
 │   ├── population-simulator.ts # Simulation engine
 │   └── world-data.ts      # Country demographic data
 ├── docs/                  # Documentation
-│   └── MOBILE_DESIGN.md   # Mobile optimization specs
+│   ├── MOBILE_DESIGN.md   # Early mobile design proposal
+│   └── POPULATION_REPORT_2026.md # Data report (Korean)
 └── public/               # Static assets
 ```
 
@@ -171,9 +172,8 @@ population-simulator/
 2. **View Country Rankings**: Check the left sidebar (desktop) to see countries ranked by birth rate
 3. **Select a Country**: Click on a country flag or name to view detailed information
 4. **Run Simulation**: Click "Run Simulation" to see 100-year population projections
-5. **Mobile Navigation**: Use bottom navigation on mobile to switch between Earth, Moon, and Mars views
-6. **Mars Colony**: Click the Mars icon to explore Mars colonization scenarios
-7. **Moon Defense**: Click the Moon icon on desktop to play the lunar defense game
+5. **Mobile Navigation**: Use bottom navigation on mobile to switch between the Earth and Moon views
+6. **Moon Defense**: Click the Moon icon on desktop to play the lunar defense game
 
 ## 🤝 Contributing
 
@@ -195,24 +195,24 @@ This is an open-source project aimed at raising awareness about the global demog
 
 Please ensure:
 - Code follows TypeScript and ESLint standards
-- All type checks pass (`npm run type-check`)
+- All type checks pass (`pnpm type-check`)
 - Mobile responsiveness is maintained
 - Documentation is updated as needed
 
 ## 📊 Data Sources
 
 - **Population Data**: United Nations Population Division (2024)
-- **Birth Rates**: World Bank Development Indicators
-- **Life Expectancy**: WHO Global Health Observatory
+- **Birth Rates**: World Bank World Development Indicators (2024)
+- **Life Expectancy**: World Bank World Development Indicators (2024)
 - **Demographic Projections**: Based on current trends and standard demographic models
 
 *Note: Data is for educational and awareness purposes. Actual demographic futures depend on many complex factors.*
 
 ## 🌐 Browser Support
 
-- **Chrome/Edge**: ✅ Full support (recommended)
-- **Firefox**: ✅ Full support
-- **Safari**: ✅ Full support (iOS 12+)
+- **Chrome/Edge**: ✅ 111+ (recommended)
+- **Firefox**: ✅ 111+
+- **Safari**: ✅ 16.4+ (macOS and iOS)
 - **Samsung Internet**: ✅ Mobile optimized
 
 WebGL support required for 3D globe visualization.
@@ -233,6 +233,6 @@ See [LICENSE](LICENSE) file for details.
 
 **Remember**: Every conversation about this crisis matters. Share this tool, discuss the issue, and be part of the solution.
 
-**Live Demo**: [Visit the Population Simulator](https://population-simulator.vercel.app)
+**Live Demo**: [Visit the Population Simulator](https://population-simulator.park-labs.com)
 
 *Made with 💙 by concerned global citizens*

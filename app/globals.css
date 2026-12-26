@@ -17,20 +17,6 @@
     --border: 0 0% 89.8%;
     --radius: 0.5rem;
   }
- 
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-  }
 }
 
 @layer base {
@@ -210,47 +196,6 @@ input[type="range"]::-moz-range-thumb:hover {
               0 0 20px currentColor;
 }
 
-/* Slider scale marks */
-.slider-scale {
-  position: relative;
-  width: 100%;
-  height: 20px;
-  margin-top: 8px;
-}
-
-.slider-scale-mark {
-  position: absolute;
-  width: 1px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.3);
-  top: 0;
-}
-
-.slider-scale-mark.major {
-  height: 12px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.slider-scale-label {
-  position: absolute;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.5);
-  transform: translateX(-50%);
-  top: 14px;
-  white-space: nowrap;
-}
-
-/* Mobile Safe Area Support */
-@supports (padding: max(0px)) {
-  .safe-bottom {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-  
-  .h-safe-area-inset-bottom {
-    height: env(safe-area-inset-bottom);
-  }
-}
-
 /* Mobile Touch Optimizations */
 @media (hover: none) and (pointer: coarse) {
   /* Larger touch targets on mobile */
@@ -278,36 +223,7 @@ html {
   user-select: none;
 }
 
-/* Mobile-first responsive utilities */
 @layer utilities {
-  .text-responsive {
-    @apply text-sm sm:text-base;
-  }
-  
-  .padding-responsive {
-    @apply p-4 sm:p-6 md:p-8;
-  }
-  
-  .gap-responsive {
-    @apply gap-4 sm:gap-6 md:gap-8;
-  }
-  
-  /* Mobile modal styles */
-  @media (max-width: 640px) {
-    .modal-mobile {
-      position: fixed !important;
-      top: auto !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      border-bottom-left-radius: 0 !important;
-      border-bottom-right-radius: 0 !important;
-      max-height: 90vh !important;
-    }
-  }
-  
   /* Flag display - Simple and clean */
   .flag-container {
     @apply relative flex items-center justify-center;

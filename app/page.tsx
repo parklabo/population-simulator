@@ -44,20 +44,11 @@ interface WorldTopology {
 export default function Home() {
   const globeEl = useRef<GlobeRef>(null);
   const [selectedCountry, setSelectedCountry] = useState<CountryData | null>(null);
-  const [hoveredCountry, setHoveredCountry] = useState<CountryData | null>(null);
-  
-  // Use hoveredCountry for tooltip display
-  useEffect(() => {
-    if (hoveredCountry) {
-      console.log('Hovering over:', hoveredCountry.name);
-    }
-  }, [hoveredCountry]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMarsModalOpen, setIsMarsModalOpen] = useState(false);
   const [isMoonRTSOpen, setIsMoonRTSOpen] = useState(false);
   const [countries, setCountries] = useState<WorldTopology>({ features: [] });
   const [currentView, setCurrentView] = useState<'earth' | 'moon' | 'mars'>('earth');
-  const [showMobileCountryList, setShowMobileCountryList] = useState(false);
   const [showDesktopMessage, setShowDesktopMessage] = useState(false);
   const [showMobileCountrySelector, setShowMobileCountrySelector] = useState(false);
   
@@ -188,8 +179,6 @@ export default function Home() {
             </div>
           `}
           onPointClick={handleCountryClick}
-           
-          onPointHover={(point: any) => setHoveredCountry(point?.country || null)}
           
           // HTML Elements for flags - show on all devices with optimization
            
@@ -361,7 +350,7 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full animate-pulse"></div>
                 <p className="text-[9px] text-gray-400 font-mono tracking-wider">
-                  UN POPULATION DATA 2024 | World Insights
+                  WORLD BANK & UN DATA 2024 | World Insights
                 </p>
               </div>
             </div>
@@ -391,9 +380,6 @@ export default function Home() {
                     ✕
                   </button>
                 </div>
-                {selectedCountry.isCelestial && (
-                  <p className="text-xs text-purple-400 mt-1">🚀 Future Colony Simulation</p>
-                )}
               </div>
               
               {/* Content Area */}
@@ -491,9 +477,6 @@ export default function Home() {
       {/* Celestial Bodies - Always on top */}
       <CelestialBodies onMarsClick={handleMarsClick} onMoonClick={handleMoonClick} />
       
-      {/* Footer with Creator Info */}
-      <Footer />
-      
       {/* Mars Colony Modal */}
       <MarsColonyModal 
         isOpen={isMarsModalOpen}
@@ -511,67 +494,6 @@ export default function Home() {
         <Footer />
       </div>
       
-      {/* Mobile Country List Panel */}
-      <AnimatePresence>
-        {showMobileCountryList && (
-          <motion.div
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 30 }}
-            className="fixed inset-x-0 bottom-0 z-[150] bg-gradient-to-br from-black/95 via-gray-900/95 to-black/95 backdrop-blur-xl rounded-t-3xl border-t border-white/10 md:hidden"
-            style={{ maxHeight: '70vh' }}
-          >
-            <div className="p-4">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-white">Select Country</h3>
-                <button
-                  onClick={() => setShowMobileCountryList(false)}
-                  className="text-gray-400 hover:text-white p-2"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="space-y-1 overflow-y-auto max-h-[50vh] custom-scrollbar">
-                {worldCountries
-                  .sort((a, b) => a.birthRate - b.birthRate)
-                  .map((country) => (
-                    <motion.button
-                      key={country.id}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => {
-                        setSelectedCountry(country);
-                        setShowMobileCountryList(false);
-                        setCurrentView('earth');
-                      }}
-                      className="w-full text-left bg-white/5 hover:bg-white/10 rounded-lg p-3 flex items-center justify-between"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="text-xl">{country.flag}</span>
-                        <div>
-                          <p className="text-sm font-medium text-white">{country.name}</p>
-                          <p className="text-xs text-gray-400">Pop: {country.population.toFixed(1)}M</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className={`text-sm font-bold ${
-                          country.birthRate < 1.5 ? 'text-red-400' : 
-                          country.birthRate < 2.1 ? 'text-yellow-400' : 
-                          'text-green-400'
-                        }`}>
-                          {country.birthRate}
-                        </p>
-                        <p className="text-xs text-gray-500">Birth Rate</p>
-                      </div>
-                    </motion.button>
-                  ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Desktop Requirement Message */}
       <AnimatePresence>
         {showDesktopMessage && (
@@ -605,7 +527,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Country Selector - New improved UI */}
+      {/* Mobile Country Selector */}
       <MobileCountrySelector
         isOpen={showMobileCountrySelector}
         onClose={() => setShowMobileCountrySelector(false)}
@@ -642,7 +564,6 @@ export default function Home() {
           setCurrentView('moon');
         }}
         onMarsClick={() => {
-          setShowMobileCountryList(false);
           setIsMarsModalOpen(true);
           setCurrentView('mars');
         }}

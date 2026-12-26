@@ -5,12 +5,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ```bash
-npm run dev          # Start development server (http://localhost:3000)
-npm run build        # Production build
-npm run lint         # ESLint check
-npm run lint:fix     # Auto-fix lint issues
-npm run type-check   # TypeScript type checking
-npm run analyze      # Bundle size analysis
+pnpm dev             # Start development server (http://localhost:3000)
+pnpm build           # Static export to out/
+pnpm lint            # ESLint check
+pnpm lint:fix        # Auto-fix lint issues
+pnpm type-check      # TypeScript type checking
 ```
 
 ## Architecture Overview
@@ -35,15 +34,15 @@ const Globe = dynamic(() => import('react-globe.gl'), { ssr: false });
 
 **Simulation Engine** (`lib/population-simulator.ts`): Pure TypeScript class `PopulationSimulator` that runs demographic projections. Takes `SimulationParams` (population, birth rate, life expectancy, age structure) and returns `ProjectionResult` with 100-year forecasts.
 
-**Country Data** (`lib/world-data.ts`): Static dataset of ~200 countries with `CountryData` interface including coordinates, demographics, and age structure from UN Population Division 2024.
+**Country Data** (`lib/world-data.ts`): Static dataset of 201 countries and territories with `CountryData` interface including coordinates, demographics, and age structure. Birth rates and life expectancy are World Bank 2024 values; population comes from UN Population Division and World Bank.
 
 ### Component Responsibilities
 
 - `app/page.tsx`: Main orchestrator managing globe state, country selection, and modal visibility
 - `components/SimulatorModal.tsx`: Population projection visualization with Recharts
-- `components/MarsColonyModal.tsx`: Mars colonization scenario simulator
+- `components/MarsColonyModal.tsx`: Mars colonization scenario simulator. Not released: Mars is locked in `CelestialBodies` and `MobileNav`, so nothing opens it
 - `components/MarsRTSGame.tsx`: StarCraft-style moon defense game (desktop only)
-- `components/GlobeFlagMode.tsx`: Flag rendering controls for globe markers
+- `components/GlobeFlagMode.tsx`: `createFlagElement`, the flag element used by the globe markers
 - `components/CelestialBodies.tsx`: Moon/Mars 3D elements
 
 ### Mobile Considerations

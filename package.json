@@ -8,7 +8,6 @@
   "name": "population-simulator",
   "version": "1.0.0",
   "description": "Visualize demographic futures with real-time birth rate simulations",
-  "main": "index.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,9 +15,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "type-check": "tsc --noEmit",
-    "analyze": "ANALYZE=true next build",
-    "clean": "rm -rf .next node_modules",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "clean": "rm -rf .next node_modules"
   },
   "keywords": [
     "population",
@@ -27,14 +24,13 @@
     "visualization"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@types/node": "^25.2.1",
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.24",
     "eslint": "^9.39.2",
-    "eslint-config-next": "^16.1.6",
     "framer-motion": "^12.32.0",
     "next": "^16.1.6",
     "postcss": "^8.5.6",
@@ -47,7 +43,6 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.3",
     "@next/eslint-plugin-next": "^16.1.6",
     "@typescript-eslint/eslint-plugin": "^8.54.0",
     "@typescript-eslint/parser": "^8.54.0",

@@ -196,7 +196,7 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white">{country.name}</h2>
                 <p className="text-xs text-gray-400">
-                  {country.isCelestial ? '🚀 Colony Simulator' : 'Population Simulator'} • 2025-2125
+                  Population Simulator • 2025-2125
                 </p>
               </div>
             </div>
@@ -582,13 +582,6 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
                     </div>
                   )}
                   
-                  {country.isCelestial && (
-                    <div className="mt-4 p-3 bg-purple-500/10 border border-purple-500/30 rounded-xl">
-                      <p className="text-xs text-purple-400 leading-relaxed">
-                        🚀 Colony simulation factors in harsh environment conditions
-                      </p>
-                    </div>
-                  )}
                 </motion.div>
               ) : (
                 <div className="bg-black/30 backdrop-blur-sm rounded-2xl p-4 border border-white/5">
@@ -614,7 +607,7 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
             <div className="grid grid-cols-3 gap-6">
               <div className="group">
                 <label className="block text-sm text-gray-400 mb-3 group-hover:text-purple-400 transition-colors">
-                  {country.isCelestial ? 'Colony Birth Rate' : 'Birth Rate'}
+                  Birth Rate
                 </label>
                 <div className="relative mb-4">
                   {/* Track Background */}
@@ -672,7 +665,7 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
               
               <div className="group">
                 <label className="block text-sm text-gray-400 mb-3 group-hover:text-green-400 transition-colors">
-                  {country.isCelestial ? 'New Colonists/Year' : 'Net Immigration'}
+                  Net Immigration
                 </label>
                 <div className="relative mb-4">
                   {/* Track Background */}
@@ -709,7 +702,7 @@ export default function SimulatorModal({ isOpen, onClose, country }: SimulatorMo
           {/* Data Source */}
           <div className="mt-6 pt-4 border-t border-gray-700">
             <p className="text-xs text-gray-500 text-center">
-              Data Source: UN Population Division, World Population Prospects 2024 | 100-Year Projection
+              Data Source: World Bank 2024, UN Population Division | 100-Year Projection
               {country.ageStructure && " | Age structure data available"}
             </p>
           </div>

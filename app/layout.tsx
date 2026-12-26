@@ -114,7 +114,6 @@ const jsonLd = {
     '100-year population projections',
     'Birth rate data for 200+ countries',
     'Population pyramid charts',
-    'Mars colonization simulator',
   ],
 }
 
